@@ -18,27 +18,30 @@ distance_dict = {
 
 # Time dict
 time_dict = {
-    "ms": 31557600000,
-    "millisecond": 31557600000,
-    "milliseconds": 31557600000,
-    "s": 31557600,
-    "second": 31557600,
-    "seconds": 31557600,
-    "m": 525600,
-    "minute": 525600,
-    "minutes": 525600,
-    "h": 8760,
-    "hour": 8760,
-    "hours": 8760,
-    "d": 365.25,
-    "day": 365.25,
-    "days": 365.25,
-    "w": 52,
-    "week": 52,
-    "weeks": 52,
-    "y": 1,
-    "year": 1,
-    "years": 1
+    "ms": 86400000,
+    "millisecond": 86400000,
+    "milliseconds": 86400000,
+    "s": 86400,
+    "second": 86400,
+    "seconds": 86400,
+    "m": 1440,
+    "minute": 1440,
+    "minutes": 1440,
+    "h": 24,
+    "hour": 24,
+    "hours": 24,
+    "d": 1,
+    "day": 1,
+    "days": 1,
+    "w": 1/7,
+    "week": 1/7,
+    "weeks": 1/7,
+    "y": 1/365,
+    "year": 1/365,
+    "years": 1/365,
+    "ly": 1 / 366,
+    "leap year": 1 / 366,
+    "leap years": 1 / 366
 }
 
 # Weight dict
@@ -89,7 +92,7 @@ def instructions():
 - At any time type "xxx" to reset (except How much?)
 - Available Units:
 - Distance: millimeter (mm), centimeter (cm), meter (m), kilometer (km)
-- Time: millisecond (ms), second (s), minute (m), hour (h), day (d), week (w), year (y)
+- Time: millisecond (ms), second (s), minute (m), hour (h), day (d), week (w), year (y), leap year (ly)
 - Weight: milligram (mg), gram (g), kilogram (kg), tonne (t)
 - Volume: milliliter (ml), liter (l), kiloliter (kl), megalitre(ML)
 ''')
@@ -164,9 +167,9 @@ to_unit =0
 from_unit =0
 amount = 0
 
-dictionary = input("\nPlease choose what calculator to use ")
 
 while True:
+    dictionary = input("\nPlease choose what calculator to use ")
     # Calculators
 
     if dictionary == "distance":
@@ -203,6 +206,8 @@ while True:
                         print("Please enter a valid unit")
                     break
 
+            break
+
     elif dictionary == "time":
         # Get amount and units
         while True:
@@ -235,6 +240,8 @@ while True:
                     else:
                         print("Please enter a valid unit")
                     break
+
+            break
 
     elif dictionary == "weight":
         # Get amount and units
@@ -269,6 +276,8 @@ while True:
                         print("Please enter a valid unit")
                     break
 
+            break
+
     elif dictionary == "volume":
         # Get amount and units
         while True:
@@ -302,6 +311,8 @@ while True:
                         print("Please enter a valid unit")
                     break
 
+            break
+
     elif dictionary == "xxx":
         break
 
@@ -319,6 +330,3 @@ while True:
     elif amount == "xxx":
         print(" You entered 'xxx'")
         break
-
-    else:
-        dictionary = input("\nPlease choose what calculator to use ")
